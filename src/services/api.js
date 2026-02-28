@@ -1,6 +1,9 @@
 import axios from "axios";
 
-export default axios.create({
-  // Siguraduhin na ito ang eksaktong format:
-  baseURL: "https://lab-5-vue-frontend-ai-ui-integration.onrender.com/api" 
+const api = axios.create({
+  baseURL: "http://localhost/mood-api/api.php", // point directly to PHP
+  headers: { "Content-Type": "application/json" },
+  timeout: 5000, // strong: timeout to avoid hanging
 });
+
+export default api;
